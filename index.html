@@ -21,18 +21,22 @@
 
   <!-- ナビバー -->
   <header class="sticky top-0 z-50 bg-base-100/80 backdrop-blur-md border-b border-base-200 shadow-sm">
-    <div class="navbar max-w-3xl mx-auto px-4">
-      <div class="flex-1">
-        <a href="#" class="btn btn-ghost text-lg font-bold text-teal-700">
+    <!-- スマホ幅(375px)でもはみ出さないように左右の余白を調整 -->
+    <div class="navbar max-w-3xl mx-auto px-2 sm:px-4 min-h-14">
+      <div class="flex-1 min-w-0">
+        <!-- ロゴボタンの余白と文字サイズをスマホ向けに調整 -->
+        <a href="#" class="btn btn-ghost px-2 sm:px-4 text-base sm:text-lg font-bold text-teal-700 whitespace-nowrap">
           <span>🐰</span> とも
         </a>
       </div>
       <div class="flex-none">
-        <ul class="menu menu-horizontal px-1 font-bold text-slate-600 gap-1 text-xs sm:text-sm">
-          <li><a href="#about">ひとこと</a></li>
-          <li><a href="#likes">好きなもの</a></li>
-          <li><a href="#learning">学び</a></li>
-          <li><a href="#works">作ったもの</a></li>
+        <!-- メニュー全体の余白を詰める -->
+        <ul class="menu menu-horizontal px-0 font-bold text-slate-600 gap-0.5 sm:gap-1 text-xs sm:text-sm">
+          <!-- 各リンクの内側余白をスマホ時(px-2)にコンパクト化して1行に収める -->
+          <li><a href="#about" class="px-2 sm:px-3 whitespace-nowrap">ひとこと</a></li>
+          <li><a href="#likes" class="px-2 sm:px-3 whitespace-nowrap">好きなもの</a></li>
+          <li><a href="#learning" class="px-2 sm:px-3 whitespace-nowrap">学び</a></li>
+          <li><a href="#works" class="px-2 sm:px-3 whitespace-nowrap">作ったもの</a></li>
         </ul>
       </div>
     </div>
@@ -114,10 +118,23 @@
             <span>🌱</span> 最近学んでいること
           </h2>
           <div class="divider my-1"></div>
-          <div class="bg-slate-50/80 p-5 rounded-2xl border border-slate-100 text-center">
+          <!-- テキストを囲む枠 -->
+          <div class="bg-slate-50/80 p-5 rounded-2xl border border-slate-100 text-center space-y-3">
+            <!-- 最初から見えている段落 -->
             <p class="text-lg font-bold text-slate-800">
               コツコツすることが大切
             </p>
+            <!-- 最初は hidden クラスで隠しておき、ボタンを押すと出てくる段落 -->
+            <p id="learning-more" class="hidden text-base font-bold text-teal-700 pt-2 border-t border-slate-200">
+              特に資格の勉強を頑張ってます
+            </p>
+            <!-- もっと見るボタン -->
+            <div>
+              <!-- 押すと開閉するボタン -->
+              <button id="toggle-learning-btn" type="button" class="btn btn-sm btn-outline btn-accent rounded-full">
+                もっと見る
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -154,5 +171,20 @@
     </aside>
   </footer>
 
+  <!-- </body> の直前に JavaScript を 1 か所記述 -->
+  <script>
+    // 「もっと見る」ボタンの要素を取得する
+    const toggleBtn = document.getElementById("toggle-learning-btn");
+    // 隠したり表示したりする追加の段落を取得する
+    const learningMore = document.getElementById("learning-more");
+
+    // ボタンがクリックされたときの処理を登録する
+    toggleBtn.addEventListener("click", () => {
+      // hidden クラスを付け外しして、追加の段落の表示と非表示を切り替える
+      const isHidden = learningMore.classList.toggle("hidden");
+      // 隠れた状態なら「もっと見る」、表示された状態なら「閉じる」に文字を変える
+      toggleBtn.textContent = isHidden ? "もっと見る" : "閉じる";
+    });
+  </script>
 </body>
 </html>
